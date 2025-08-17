@@ -1,0 +1,412 @@
+{
+	"info": {
+		"_postman_id": "163a9418-ee7b-4279-830c-dbb2acfbb6eb",
+		"name": "GinBlog",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40621577"
+	},
+	"item": [
+		{
+			"name": "GetUserById",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/user/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"user",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetPostById",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidXNlcm5hbWUiOiJ0ZXN0LXVwZGF0ZSIsImlzcyI6IkdpbkJsb2ciLCJleHAiOjE3NTUzMTYzNjUsIm5iZiI6MTc1NTMxNDU2NSwiaWF0IjoxNzU1MzE0NTY1LCJqdGkiOiJjNjM3MmIyNy02OTI4LTRlMzktOWUzNC1mMzhhYjU1NWI1MWUifQ.7OF6SIC8ZjBfIiCbRc3eDvbKjj6Q9WqKclL7EH4cx5g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/post/6",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"post",
+						"6"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\":\"test3\",\r\n    \"email\":\"test3@gmail.com\",\r\n    \"password\":\"123456\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/blog/register",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"blog",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"test3\",\r\n    \"password\": \"123456\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/blog/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"blog",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Logout",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImlzcyI6IkdpbkJsb2ciLCJleHAiOjE3NTUzMTE4MTYsIm5iZiI6MTc1NTMxMDAxNiwiaWF0IjoxNzU1MzEwMDE2LCJqdGkiOiJmMGZlMDk3ZC1kODAwLTRlNmQtODM3ZC02ZTM3YjU3OWRlMWEifQ.S-NZ_uEhG97y0rnQPmiZPsnVKKgsXRGO-KiJakeq99Y",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"admin\",\r\n    \"password\": \"123456\"\r\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/logout",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"logout"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateUser",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidXNlcm5hbWUiOiJ0ZXN0LXVwZGF0ZSIsImlzcyI6IkdpbkJsb2ciLCJleHAiOjE3NTUzMTYzNjUsIm5iZiI6MTc1NTMxNDU2NSwiaWF0IjoxNzU1MzE0NTY1LCJqdGkiOiJjNjM3MmIyNy02OTI4LTRlMzktOWUzNC1mMzhhYjU1NWI1MWUifQ.7OF6SIC8ZjBfIiCbRc3eDvbKjj6Q9WqKclL7EH4cx5g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"test-update\",\r\n    \"password\": \"1234567\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/user",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAllPublicPosts",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwidXNlcm5hbWUiOiJ0ZXN0MyIsImlzcyI6IkdpbkJsb2ciLCJleHAiOjE3NTUzOTkyNDMsIm5iZiI6MTc1NTM5NzQ0MywiaWF0IjoxNzU1Mzk3NDQzLCJqdGkiOiI2N2U0MGM2YS1iNjE1LTRhMWMtOTM1ZC01MzZkMTIyODgyMGYifQ.ioQCQTw9ol4G_z4FqUb0aNVZF05qnLiqp6mw_u_zkis",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"test-update\",\r\n    \"password\": \"1234567\"\r\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/allPosts",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"allPosts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CreatePost",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwidXNlcm5hbWUiOiJ0ZXN0MyIsImlzcyI6IkdpbkJsb2ciLCJleHAiOjE3NTUzOTkyNDMsIm5iZiI6MTc1NTM5NzQ0MywiaWF0IjoxNzU1Mzk3NDQzLCJqdGkiOiI2N2U0MGM2YS1iNjE1LTRhMWMtOTM1ZC01MzZkMTIyODgyMGYifQ.ioQCQTw9ol4G_z4FqUb0aNVZF05qnLiqp6mw_u_zkis",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\":\"how to earn money quickly?\",\r\n    \"content\":\"the way to ahcieve it was written on the law\",\r\n    \"visibility\":\"public\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/post",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"post"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetPostsByUserID",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwidXNlcm5hbWUiOiJ0ZXN0MyIsImlzcyI6IkdpbkJsb2ciLCJleHAiOjE3NTUzOTkyNDMsIm5iZiI6MTc1NTM5NzQ0MywiaWF0IjoxNzU1Mzk3NDQzLCJqdGkiOiI2N2U0MGM2YS1iNjE1LTRhMWMtOTM1ZC01MzZkMTIyODgyMGYifQ.ioQCQTw9ol4G_z4FqUb0aNVZF05qnLiqp6mw_u_zkis",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/user/6/posts",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"user",
+						"6",
+						"posts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdatePosts",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwidXNlcm5hbWUiOiJ0ZXN0MyIsImlzcyI6IkdpbkJsb2ciLCJleHAiOjE3NTUzOTkyNDMsIm5iZiI6MTc1NTM5NzQ0MywiaWF0IjoxNzU1Mzk3NDQzLCJqdGkiOiI2N2U0MGM2YS1iNjE1LTRhMWMtOTM1ZC01MzZkMTIyODgyMGYifQ.ioQCQTw9ol4G_z4FqUb0aNVZF05qnLiqp6mw_u_zkis",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\":6,\r\n    \"title\":\"how to test3?-private-update\",\r\n    \"content\":\"by using postman-private\",\r\n    \"visibility\":\"public\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/post",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"post"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetPublicPostByPage",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwidXNlcm5hbWUiOiJ0ZXN0MyIsImlzcyI6IkdpbkJsb2ciLCJleHAiOjE3NTU0MDAzODcsIm5iZiI6MTc1NTM5ODU4NywiaWF0IjoxNzU1Mzk4NTg3LCJqdGkiOiIwMzI1ZGMzMy0wNDc3LTQwMzktODMxZi04ZWNiZTQyOGQxMWYifQ.XqNSEkFgsPXi2Fe2-l8o6QT3zjgNJhKiWXXX8rt1fkY",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"current_page\":1,\r\n    \"page_size\":10,\r\n    \"title\":\"\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/postPage",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"postPage"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DelPost",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwidXNlcm5hbWUiOiJ0ZXN0MyIsImlzcyI6IkdpbkJsb2ciLCJleHAiOjE3NTU0MDAzODcsIm5iZiI6MTc1NTM5ODU4NywiaWF0IjoxNzU1Mzk4NTg3LCJqdGkiOiIwMzI1ZGMzMy0wNDc3LTQwMzktODMxZi04ZWNiZTQyOGQxMWYifQ.XqNSEkFgsPXi2Fe2-l8o6QT3zjgNJhKiWXXX8rt1fkY",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/post/9",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"post",
+						"9"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

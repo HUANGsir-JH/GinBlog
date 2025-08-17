@@ -1,0 +1,11 @@
+jwt:
+  secretKey: "the-super-secret-key-that-is-very-long-and-secure"
+  lifespan: 30 # in minutes
+
+database:
+  user: "root"
+  password: "HuangSirRoot"
+  dbName: "ginblog"
+
+server:
+  port: 8080
