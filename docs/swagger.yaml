@@ -1,0 +1,477 @@
+swagger: '2.0'
+info:
+  title: GinBlog API
+  description: A RESTful API for a blog application built with Gin
+  version: 1.0.0
+host: localhost:8080
+schemes:
+  - http
+basePath: /
+consumes:
+  - application/json
+produces:
+  - application/json
+
+paths:
+  /blog/login:
+    post:
+      summary: User login
+      description: Authenticate a user with username and password
+      tags:
+        - Authentication
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: loginData
+          description: Login credentials
+          required: true
+          schema:
+            $ref: '#/definitions/LoginData'
+      responses:
+        '200':
+          description: Login successful
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              token:
+                type: string
+        '400':
+          description: Invalid input data
+        '401':
+          description: Invalid username or password
+        '500':
+          description: Failed to generate token
+
+  /blog/register:
+    post:
+      summary: User registration
+      description: Register a new user
+      tags:
+        - Authentication
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: registerData
+          description: Registration data
+          required: true
+          schema:
+            $ref: '#/definitions/RegisterData'
+      responses:
+        '201':
+          description: User created successfully
+        '400':
+          description: Invalid input data
+        '500':
+          description: Failed to create user
+
+  /api/v1/logout:
+    get:
+      summary: User logout
+      description: Log out the current user by invalidating the token
+      tags:
+        - Authentication
+      produces:
+        - application/json
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Logout successful
+        '401':
+          description: Unauthorized
+        '500':
+          description: Failed to log out
+
+  /api/v1/post/{id}:
+    get:
+      summary: Get post by ID
+      description: Retrieve a specific post by its ID
+      tags:
+        - Posts
+      produces:
+        - application/json
+      parameters:
+        - in: path
+          name: id
+          description: Post ID
+          required: true
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Successfully retrieved post
+          schema:
+            type: object
+            properties:
+              post:
+                $ref: '#/definitions/Post'
+        '400':
+          description: Invalid post ID
+        '404':
+          description: Post not found
+        '500':
+          description: Failed to retrieve post
+    delete:
+      summary: Delete post
+      description: Delete a post by its ID
+      tags:
+        - Posts
+      produces:
+        - application/json
+      parameters:
+        - in: path
+          name: id
+          description: Post ID
+          required: true
+          type: integer
+          format: int64
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Post deleted successfully
+        '400':
+          description: Invalid post ID
+        '403':
+          description: Unauthorized to delete this post
+        '500':
+          description: Failed to delete post
+
+  /api/v1/user/{id}:
+    get:
+      summary: Get user by ID
+      description: Retrieve a specific user by their ID
+      tags:
+        - Users
+      produces:
+        - application/json
+      parameters:
+        - in: path
+          name: id
+          description: User ID
+          required: true
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Successfully retrieved user
+          schema:
+            type: object
+            properties:
+              user:
+                $ref: '#/definitions/User'
+        '400':
+          description: Invalid user ID
+        '404':
+          description: User not found
+        '500':
+          description: Failed to retrieve user
+
+  /api/v1/user:
+    put:
+      summary: Update user
+      description: Update the current user's information
+      tags:
+        - Users
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: user
+          description: User data to update
+          required: true
+          schema:
+            $ref: '#/definitions/User'
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: User updated successfully
+        '400':
+          description: Invalid input data
+        '500':
+          description: Failed to update user
+
+  /api/v1/allPosts:
+    get:
+      summary: Get all public posts
+      description: Retrieve all public posts
+      tags:
+        - Posts
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: Successfully retrieved posts
+          schema:
+            type: object
+            properties:
+              posts:
+                type: array
+                items:
+                  $ref: '#/definitions/Post'
+        '500':
+          description: Failed to retrieve posts
+
+  /api/v1/user/{id}/posts:
+    get:
+      summary: Get posts by user ID
+      description: Retrieve all posts by a specific user
+      tags:
+        - Posts
+      produces:
+        - application/json
+      parameters:
+        - in: path
+          name: id
+          description: User ID
+          required: true
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Successfully retrieved posts
+          schema:
+            type: object
+            properties:
+              posts:
+                type: array
+                items:
+                  $ref: '#/definitions/Post'
+        '400':
+          description: Invalid user ID
+        '500':
+          description: Failed to retrieve posts
+
+  /api/v1/post:
+    post:
+      summary: Create a new post
+      description: Create a new blog post
+      tags:
+        - Posts
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: postData
+          description: Post data
+          required: true
+          schema:
+            $ref: '#/definitions/PostData'
+      security:
+        - BearerAuth: []
+      responses:
+        '201':
+          description: Post created successfully
+        '400':
+          description: Invalid input
+        '500':
+          description: Failed to create post
+    put:
+      summary: Update a post
+      description: Update an existing blog post
+      tags:
+        - Posts
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: post
+          description: Post data to update
+          required: true
+          schema:
+            $ref: '#/definitions/Post'
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Post updated successfully
+        '400':
+          description: Invalid input or post ID
+        '403':
+          description: Unauthorized to update this post
+        '500':
+          description: Failed to update post
+
+  /api/v1/postPage:
+    get:
+      summary: Get posts by page
+      description: Retrieve posts with pagination
+      tags:
+        - Posts
+      produces:
+        - application/json
+      parameters:
+        - in: query
+          name: current_page
+          description: Current page number
+          required: false
+          type: integer
+          format: int64
+        - in: query
+          name: page_size
+          description: Number of posts per page
+          required: false
+          type: integer
+          format: int64
+        - in: query
+          name: title
+          description: Filter posts by title
+          required: false
+          type: string
+      responses:
+        '200':
+          description: Successfully retrieved posts
+          schema:
+            $ref: '#/definitions/PaginatorResponse'
+        '400':
+          description: Invalid query parameters
+        '500':
+          description: Failed to retrieve posts
+
+definitions:
+  LoginData:
+    type: object
+    required:
+      - username
+      - password
+    properties:
+      username:
+        type: string
+      password:
+        type: string
+
+  RegisterData:
+    type: object
+    required:
+      - username
+      - email
+      - password
+    properties:
+      username:
+        type: string
+      email:
+        type: string
+        format: email
+      password:
+        type: string
+        minLength: 6
+        maxLength: 20
+
+  PostData:
+    type: object
+    required:
+      - title
+      - content
+      - visibility
+    properties:
+      title:
+        type: string
+      content:
+        type: string
+      visibility:
+        type: string
+        enum:
+          - public
+          - private
+
+  Post:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      user_id:
+        type: integer
+        format: int64
+      title:
+        type: string
+      content:
+        type: string
+      visibility:
+        type: string
+      created_at:
+        type: string
+        format: date-time
+      updated_at:
+        type: string
+        format: date-time
+      delete_at:
+        type: string
+        format: date-time
+
+  User:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      username:
+        type: string
+      password:
+        type: string
+      email:
+        type: string
+        format: email
+      created_at:
+        type: string
+        format: date-time
+      updated_at:
+        type: string
+        format: date-time
+      delete_at:
+        type: string
+        format: date-time
+
+  PaginatorQuery:
+    type: object
+    properties:
+      current_page:
+        type: integer
+        format: int64
+      page_size:
+        type: integer
+        format: int64
+      title:
+        type: string
+
+  PaginatorResponse:
+    type: object
+    properties:
+      total_count:
+        type: integer
+        format: int64
+      total_pages:
+        type: integer
+        format: int64
+      current_page:
+        type: integer
+        format: int64
+      page_size:
+        type: integer
+        format: int64
+      posts:
+        type: array
+        items:
+          $ref: '#/definitions/Post'
+
+securityDefinitions:
+  BearerAuth:
+    type: apiKey
+    name: Authorization
+    in: header
+    description: 'Enter your bearer token in the format: Bearer <token>'
